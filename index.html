@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>VIPTOOLS v29.0 | Vipers Security</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; display: flex; background: #f4f4f4; }
+        .sidebar { width: 220px; background: #111; color: white; height: 100vh; position: fixed; }
+        .sidebar h2 { color: #ff6600; text-align: center; padding: 20px 0; margin: 0; border-bottom: 1px solid #333; }
+        .nav-item { padding: 15px 20px; cursor: pointer; border-bottom: 1px solid #222; }
+        .nav-item:hover { background: #ff6600; }
+        .main { margin-left: 220px; padding: 30px; width: 100%; }
+        .vipers-card { background: white; padding: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .vipers-btn { background: #ff6600; color: white; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; width: 100%; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th { background: #222; color: white; padding: 12px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #ddd; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>VIPTOOLS</h2>
+        <div class="nav-item" onclick="cambiarVista('dash')">Indicadores</div>
+        <div class="nav-item" onclick="cambiarVista('inv')">Inventario</div>
+        <div class="nav-item" onclick="cambiarVista('asig')">Logística</div>
+        <div class="nav-item" onclick="cambiarVista('emp')">Personal</div>
+    </div>
+
+    <div class="main">
+        <div id="view-dash" class="view-section">
+            <div class="grid-2">
+                <div class="vipers-card"><h3>Técnico con más Equipos</h3><h1 id="top-tecnico" style="color:#ff6600">--</h1></div>
+                <div class="vipers-card" style="background:#d9534f; color:white;"><h3>Equipos en Riesgo</h3><h1 id="kpi-riesgo">0</h1></div>
+            </div>
+        </div>
+
+        <div id="view-asig" class="view-section" style="display:none;">
+            <div class="grid-2">
+                <div class="vipers-card">
+                    <h4>Salida de Oficina</h4>
+                    <table style="font-size: 0.9em; margin-bottom: 15px;"><tbody id="t-asig-oficina"></tbody></table>
+                    <select id="select-tecnico" style="width:100%; padding:8px; margin-bottom:10px;"></select>
+                    <input type="text" id="cliente-destino" placeholder="Cliente / Proyecto" style="width:95%; padding:8px; margin-bottom:15px;">
+                    <button class="vipers-btn" onclick="registrarSalida()">REGISTRAR SALIDA</button>
+                </div>
+                <div class="vipers-card">
+                    <h4>Estado en Campo</h4>
+                    <table><thead><tr><th>Equipo</th><th>Técnico</th><th>Destino</th></tr></thead><tbody id="t-asig-campo"></tbody></table>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-inv" class="view-section" style="display:none;">
+            <div class="vipers-card">
+                <h4 style="color:#ff6600">Existencias Totales</h4>
+                <table><thead><tr><th>Equipo</th><th>Serial</th><th>Estado</th></tr></thead><tbody id="t-inv"></tbody></table>
+            </div>
+        </div>
+
+        <div id="view-emp" class="view-section" style="display:none;">
+            <div class="vipers-card">
+                <h4>Nómina Técnica</h4>
+                <table><thead><tr><th>Cédula</th><th>Nombre</th><th>Cargo</th></tr></thead><tbody id="t-emp"></tbody></table>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* Colores Corporativos: Gris (#333), Naranja (#ff6600), Blanco (#ffffff) */
+* { margin: 0; padding: 0; box-box: border-box; }
+body { font-family: 'Segoe UI', sans-serif; display: flex; background-color: #f4f4f4; }
+
+.sidebar { width: 250px; height: 100vh; background: #333; color: white; padding: 20px; position: fixed; }
+.logo { color: white; margin-bottom: 30px; }
+.logo span { color: #ff6600; }
+nav ul { list-style: none; }
+nav ul li { padding: 15px; cursor: pointer; border-bottom: 1px solid #444; }
+nav ul li.active { color: #ff6600; font-weight: bold; }
+
+.main-content { margin-left: 250px; width: 100%; padding: 30px; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ddd; padding-bottom: 10px; margin-bottom: 20px; }
+
+.stats { display: flex; gap: 20px; margin-bottom: 30px; }
+.stat-card { background: white; padding: 20px; flex: 1; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-top: 4px solid #333; }
+.stat-card.alerta { border-top: 4px solid #ff6600; color: #ff6600; }
+
+.actions { margin-bottom: 30px; display: flex; gap: 15px; }
+.btn-primary { background: #ff6600; color: white; border: none; padding: 12px 25px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+.btn-secondary { background: white; color: #333; border: 2px solid #333; padding: 12px 25px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+
+table { width: 100%; background: white; border-collapse: collapse; border-radius: 8px; overflow: hidden; }
+th { background: #eee; padding: 15px; text-align: left; color: #333; }
+td { padding: 15px; border-bottom: 1px solid #eee; }
+.row-alerta { background-color: #fff5ed; } /* Fondo naranja muy suave para alertas */
+
+.badge { padding: 5px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+.red { background: #ff6600; color: white; }
+.green { background: #333; color: white; }
+
+/* Copia y pega esto en tu bloque <style> */
+:root {
+    --vipers-orange: #ff6600;
+    --vipers-black: #1a1a1a;
+    --vipers-gray: #f4f4f4;
+}
+
+.sidebar { background-color: var(--vipers-black); }
+.sidebar li.active { color: var(--vipers-orange); border-left: 4px solid var(--vipers-orange); background: #252525; }
+
+.btn-primary, .btn-save-employee { 
+    background-color: var(--vipers-orange) !important; 
+    color: white; 
+    border: none; 
+    padding: 12px; 
+    font-weight: bold; 
+    border-radius: 4px; 
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover { background-color: #e65c00 !important; }
+
+.modal-content { 
+    border-top: 8px solid var(--vipers-orange) !important; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.badge.status-oficina { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.badge.status-campo { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }

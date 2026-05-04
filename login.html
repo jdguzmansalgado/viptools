@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>VIPTOOLS v29.0 | Vipers Security</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f4f4; }
+        .sidebar { width: 240px; background: #111; color: white; height: 100vh; position: fixed; }
+        .content { margin-left: 250px; padding: 25px; }
+        .nav-item { padding: 15px; cursor: pointer; border-bottom: 1px solid #222; }
+        .nav-item:hover { background: #ff6600; }
+        .vipers-btn { background: #ff6600; color: white; border: none; padding: 10px; border-radius: 4px; }
+        .vipers-text { color: #ff6600; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="p-4 text-center"><h3 class="vipers-text">VIPTOOLS</h3></div>
+        <div class="nav-item" onclick="cambiarVista('dash')">📊 Dashboard</div>
+        <div class="nav-item" onclick="cambiarVista('inv')">🛠️ Inventario</div>
+        <div class="nav-item" onclick="cambiarVista('asig')">🚚 Logística</div>
+        <div class="nav-item" onclick="cambiarVista('emp')">👥 Personal</div>
+    </div>
+
+    <div class="content">
+        <!-- VISTA DASHBOARD -->
+        <div id="view-dash" class="view-section">
+            <h4 class="mb-4">Resumen de Control</h4>
+            <div class="row g-4">
+                <div class="col-md-6"><div class="card p-4 shadow-sm border-0"><h6>TÉCNICO LÍDER</h6><h2 id="top-tecnico" class="vipers-text">--</h2></div></div>
+                <div class="col-md-6"><div class="card p-4 shadow-sm border-0 bg-danger text-white"><h6>ALERTA RIESGO (+20 DÍAS)</h6><h2 id="kpi-riesgo">0</h2></div></div>
+            </div>
+        </div>
+
+        <!-- VISTA LOGÍSTICA -->
+        <div id="view-asig" class="view-section" style="display:none;">
+            <div class="row">
+                <div class="col-md-5">
+                    <h5>Equipos Disponibles</h5>
+                    <table class="table table-sm"><tbody id="t-asig-oficina"></tbody></table>
+                    <div class="card p-3 mt-3 bg-white shadow-sm">
+                        <select id="select-tecnico" class="form-select mb-2"></select>
+                        <input type="text" id="cliente-destino" class="form-control mb-3" placeholder="Cliente / Proyecto">
+                        <button class="vipers-btn w-100" onclick="registrarSalida()">REGISTRAR SALIDA</button>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <h5>Estado Actual en Campo</h5>
+                    <table class="table table-striped">
+                        <thead class="table-dark"><tr><th>Equipo</th><th>Técnico</th><th>Destino</th></tr></thead>
+                        <tbody id="t-asig-campo"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- OTRAS VISTAS -->
+        <div id="view-inv" class="view-section" style="display:none;">
+            <h4 class="vipers-text">Inventario Total</h4>
+            <table class="table mt-3 bg-white shadow-sm"><thead><tr><th>Sel</th><th>Equipo</th><th>Serial</th><th>Estado</th></tr></thead><tbody id="t-inv"></tbody></table>
+        </div>
+
+        <div id="view-emp" class="view-section" style="display:none;">
+            <h4>Personal Técnico</h4>
+            <table class="table mt-3 bg-white shadow-sm"><thead><tr><th>Sel</th><th>Cédula</th><th>Nombre</th><th>Cargo</th></tr></thead><tbody id="t-emp"></tbody></table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
